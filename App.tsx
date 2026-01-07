@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { OrbStatus, Language } from './types';
 import {
   POLLING_INTERVAL_MIN,
@@ -233,6 +234,7 @@ const App: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none text-white font-sans bg-transparent">
+      <Analytics />
       {errorMessage && (
         <div className="absolute top-10 left-1/2 -translate-x-1/2 bg-rose-600 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse shadow-2xl z-[100] border border-white/20">
           {errorMessage}
