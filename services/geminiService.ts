@@ -83,7 +83,7 @@ export class GeminiLiveService {
           },
           onmessage: async (message: LiveServerMessage) => {
             // Audio output from model
-            const base64Audio = message.serverContent?.modelTurn?.parts[0]?.inlineData?.data;
+            const base64Audio = message.serverContent?.modelTurn?.parts?.[0]?.inlineData?.data;
             if (base64Audio) {
               this.playAudioChunk(base64Audio, callbacks);
             }
